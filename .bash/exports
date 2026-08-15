@@ -33,26 +33,10 @@ set -g default-terminal "xterm-256color"
 export CLICOLOR='true'
 export LSCOLORS="gxfxcxdxbxegedabagacad"
 
-# HSTR configuration - add this to ~/.zshrc
-alias hh=hstr          # hh to be alias for hstr
-setopt histignorespace # skip cmds w/ leading space from history
-hstr_no_tiocsti() {
-  zle -I
-  { HSTR_OUT="$({ hstr </dev/tty ${BUFFER}; } 2>&1 1>&3 3>&-)"; } 3>&1
-  BUFFER="${HSTR_OUT}"
-  CURSOR=${#BUFFER}
-  zle redisplay
-}
-zle -N hstr_no_tiocsti
-bindkey '\C-r' hstr_no_tiocsti
-export HSTR_TIOCSTI=n
-
-# HSTR customisations
-export HSTR_CONFIG=raw-history-view,hicolor # get more colors
-export HISTFILE=~/.zsh_history              # ensure history file visibility
-export HISTSIZE=1000
-export SAVEHIST=1000
-setopt SHARE_HISTORY
+# Improved shell history
+if command -v atuin &> /dev/null; then
+  eval "$(atuin init zsh)"
+fi
 
 # Exports/keys
 EDITOR='vim'

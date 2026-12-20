@@ -15,6 +15,7 @@ fi
 
 alias pbcopy="wl-copy"
 alias pbpaste="wl-paste"
+alias zed="zeditor"
 
 alias reboot-to-bios="systemctl reboot --firmware-setup"
 
